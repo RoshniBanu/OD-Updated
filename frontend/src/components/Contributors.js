@@ -1,26 +1,22 @@
 import React from "react";
 import "./Contributors.css";
 
-const Contributors = ({ images }) => {
+const Contributors = ({ contributors = [] }) => {
   return (
     <div className="contributors-container visible">
       <h3>CONTRIBUTORS</h3>
       <p>
-        This Student OD Application was created by the following students as a summer
-        internship project:
+        This Student OD Application was created by the following students as a
+        summer internship project:
       </p>
       <div className="contributors-grid">
-        {images.map((filename) => {
-          const name = filename.replace(/\.[^/.]+$/, "");
+        {contributors.map((c) => {
+          const key = `${c.name}-${c.roll}`;
           return (
-            <div className="contributor" key={filename}>
-              <img
-                src={`/${filename}`}
-                alt={name}
-                className="contributor-img"
-              />
-              <div className="contributor-name">{name}</div>
-              <div className="contributor-year">BE CSE 3rd year</div>
+            <div className="contributor" key={key}>
+              <img src={`/${c.img}`} alt={c.name} className="contributor-img" />
+              <div className="contributor-name">{c.name}</div>
+              <div className="contributor-role">{c.roll}</div>
             </div>
           );
         })}
